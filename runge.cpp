@@ -1101,8 +1101,8 @@ int calc_derivativesl( const ldouble jd, const ldouble *ival, ldouble *oval,
                   local_perturbers |= 1024;
                   position_shifted = true;
                   }
-               else           /* use combined earth/moon barycentre */
-                  mass_to_use = MASS_EARTH + MASS_MOON;
+                     /* Otherwise,  we use the earth/moon barycentre;  the */
+                     /* moon's mass is added to the earth's mass below.    */
                }
 
             if( position_shifted)
