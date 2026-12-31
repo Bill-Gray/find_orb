@@ -3347,7 +3347,12 @@ static int fetch_previous_solution( OBSERVE *obs, const int n_obs, double *orbit
                   state_vect_text, orbit, &abs_mag);
       got_vectors = (*orbit_epoch != 0.);
       if( got_vectors)
+         {
          push_orbit( *orbit_epoch, orbit);
+         perturbers = 0x7fe;    /* Merc-Pluto plus moon */
+         if( n_obs > 1)
+            set_locs( orbit, *orbit_epoch, obs, n_obs);
+         }
       }
    if( !got_vectors && !ignore_prev_solns)
       {
